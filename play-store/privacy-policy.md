@@ -17,7 +17,7 @@ the jumpTo icon opens that target.
 - When jumpTo opens your chosen target, that target app or website's own
   privacy policy applies.
 
-Contact: [YOUR EMAIL HERE — replace before publishing]
+Contact: xloganlee@gmail.com
 
 ## 中文
 
@@ -30,4 +30,4 @@ jumpTo 是一个快捷跳转工具：设置一次目标应用或链接，之后�
 - jumpTo 没有广告、没有统计分析、没有第三方 SDK。
 - jumpTo 打开你设置的目标后，适用该目标应用或网站自己的隐私政策。
 
-联系方式：[在此填写你的邮箱，发布前替换]
+联系方式：xloganlee@gmail.com

@@ -31,8 +31,9 @@
    个人账号需验证身份证件，组织账号需 D-U-N-S 编号。
 2. 个人开发者账号（2023-11-13 后注册）上架前需先做封闭测试：
    至少 12 名测试者连续测试 14 天，才能申请正式发布权限。
-3. 把隐私政策发布到公开 URL（如 GitHub Pages），并把里面的
-   [YOUR EMAIL HERE] 换成你的联系邮箱；Play Console 里也要填开发者联系邮箱。
+3. 隐私政策已发布到 GitHub Pages：
+   https://loganleeee.github.io/jumpTo/play-store/privacy-policy.html
+   （联系邮箱已填）；Play Console 里也要填开发者联系邮箱。
 4. 在 Play Console 创建应用，上传 `jumpTo.aab`，填文案、素材和上面的申报，
    提交审核。首次审核通常几天。
 5. 启用 Play App Signing（默认）：当前 keystore 作为上传密钥，
