@@ -572,8 +572,8 @@ public class MainActivity extends Activity {
         // 副标题
         TextView subtitle = text("", 15, sub, false);
         String subFull = t("设置跳转目标，保存后点图标直接跳转。",
-                "Set a target. Tap the icon to jump.");
-        String subBold = t("设置跳转目标", "Set a target.");
+                "Pick a destination. Tap the icon, go straight there.");
+        String subBold = t("设置跳转目标", "Pick a destination.");
         SpannableString subSpan = new SpannableString(subFull);
         int boldEnd = subFull.indexOf(subBold);
         if (boldEnd >= 0) {
@@ -587,10 +587,10 @@ public class MainActivity extends Activity {
 
         // 输入框（重点）
         input = new EditText(this);
-        input.setHint(t("粘贴链接 / 内链，或填应用包名\n例：https://maps.app.goo.gl/…\n例：waze://?ll=-35.28,149.13&navigate=yes",
-                "Paste a link, deep link or package\n"
+        input.setHint(t("粘贴链接 / 内链，或填应用包名\n例：https://maps.app.goo.gl/…\n例：waze://?navigate=yes",
+                "Paste a link, deep link or package name\n"
                         + "e.g. https://maps.app.goo.gl/…\n"
-                        + "e.g. waze://?ll=-35.28,149.13&navigate=yes"));
+                        + "e.g. waze://?navigate=yes"));
         input.setText(preserveInput);
         if (preserveInput != null && !preserveInput.isEmpty()) {
             input.setSelection(preserveInput.length());
@@ -614,14 +614,14 @@ public class MainActivity extends Activity {
         // 次要按钮行：选择应用 / 测试跳转
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        Button pickBtn = secondaryButton(t("选择应用", "Pick app"), surface, fg, border);
+        Button pickBtn = secondaryButton(t("选择应用", "Choose app"), surface, fg, border);
         pickBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 showAppPicker();
             }
         });
-        Button testBtn = secondaryButton(t("测试跳转", "Test jump"), surface, fg, border);
+        Button testBtn = secondaryButton(t("测试跳转", "Test it"), surface, fg, border);
         testBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -669,7 +669,7 @@ public class MainActivity extends Activity {
 
         LinearLayout delayLabels = new LinearLayout(this);
         delayLabels.setOrientation(LinearLayout.VERTICAL);
-        delayLabels.addView(text(t("延时跳转", "Delay"), 15, fg, true));
+        delayLabels.addView(text(t("延时跳转", "Jump delay"), 15, fg, true));
         delayLabels.addView(text(t("默认关闭", "Off by default"), 11.5f, muted, false));
         delayRow.addView(delayLabels, wrapWrap(10));
 
@@ -785,22 +785,10 @@ public class MainActivity extends Activity {
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
         titleRow.addView(badge("1", c("#F59E0B")),
                 new LinearLayout.LayoutParams(dp(20), dp(20)));
-        titleRow.addView(text(t("授权跳转", "Allow the jump"), 14.5f, fg, true),
+        titleRow.addView(text(t("授权跳转", "First-time permission"), 14.5f, fg, true),
                 wrapWrap(8));
         card.addView(titleRow);
 
-        // 流程：jumpTo → 目标应用
-        LinearLayout flow = new LinearLayout(this);
-        flow.setOrientation(LinearLayout.HORIZONTAL);
-        flow.setGravity(Gravity.CENTER);
-        flow.addView(flowTile(true, "jumpTo", sub, primary));
-        TextView arrow = text("──➜", 15, c("#F59E0B"), true);
-        LinearLayout.LayoutParams arrowLp = wrapWrap(14);
-        arrowLp.rightMargin = dp(14);
-        arrowLp.bottomMargin = dp(18);
-        flow.addView(arrow, arrowLp);
-        flow.addView(flowTile(false, t("目标应用", "Target app"), sub, primary));
-        card.addView(flow, matchWrap(8));
 
         // 系统弹窗示意（深色）
         LinearLayout dialog = new LinearLayout(this);
@@ -810,7 +798,7 @@ public class MainActivity extends Activity {
         dialog.setClipChildren(false);
         dialog.setClipToPadding(false);
         TextView dialogTitle = text(
-                t("允许 jumpTo 打开目标应用？", "Allow jumpTo to open it?"),
+                t("允许 jumpTo 打开目标应用？", "Open with jumpTo?"),
                 13, Color.WHITE, true);
         dialogTitle.setGravity(Gravity.CENTER);
         dialog.addView(dialogTitle);
@@ -823,7 +811,7 @@ public class MainActivity extends Activity {
                 new LinearLayout.LayoutParams(0, dp(32), 1f));
         LinearLayout.LayoutParams midLp = new LinearLayout.LayoutParams(0, dp(32), 1f);
         midLp.leftMargin = dp(8);
-        btnRow.addView(dialogBtn(t("允许一次", "Once"), c("#333333"), c("#A3A3A3"), false),
+        btnRow.addView(dialogBtn(t("允许一次", "Just once"), c("#333333"), c("#A3A3A3"), false),
                 midLp);
         TextView always = dialogBtn(t("✓ 一直允许", "✓ Always allow"),
                 primary, Color.WHITE, true);
@@ -890,7 +878,7 @@ public class MainActivity extends Activity {
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
         titleRow.addView(badge("2", c("#DC2626")),
                 new LinearLayout.LayoutParams(dp(20), dp(20)));
-        titleRow.addView(text(t("清理缓存重设", "Clear cache to reset"), 14.5f, fg, true),
+        titleRow.addView(text(t("修改设置 或 重置", "Change settings or start over"), 14.5f, fg, true),
                 wrapWrap(8));
         card.addView(titleRow);
 
@@ -899,15 +887,15 @@ public class MainActivity extends Activity {
         screens.setGravity(Gravity.CENTER_VERTICAL);
         screens.setClipChildren(false);
         screens.setClipToPadding(false);
-        screens.addView(homeMini(), new LinearLayout.LayoutParams(0, dp(138), 1f));
-        screens.addView(text("›", 16, c("#CBD5E1"), true), wrapWrap(4));
-        LinearLayout.LayoutParams midLp = new LinearLayout.LayoutParams(0, dp(138), 1f);
-        midLp.leftMargin = dp(4);
-        screens.addView(appInfoMini(), midLp);
-        screens.addView(text("›", 16, c("#CBD5E1"), true), wrapWrap(4));
-        LinearLayout.LayoutParams lastLp = new LinearLayout.LayoutParams(0, dp(138), 1f);
-        lastLp.leftMargin = dp(4);
-        screens.addView(clearPopupMini(), lastLp);
+        screens.addView(homeMini(), new LinearLayout.LayoutParams(0, dp(150), 1f));
+        TextView orBadge = text(t("或", "OR"), 12, Color.WHITE, true);
+        orBadge.setGravity(Gravity.CENTER);
+        orBadge.setBackground(circleDrawable(c("#DC2626"), 0));
+        LinearLayout.LayoutParams orLp = new LinearLayout.LayoutParams(dp(34), dp(34));
+        orLp.leftMargin = dp(6);
+        orLp.rightMargin = dp(6);
+        screens.addView(orBadge, orLp);
+        screens.addView(clearPopupMini(), new LinearLayout.LayoutParams(0, dp(150), 1f));
         card.addView(screens, matchWrap(10));
         return card;
     }
@@ -925,6 +913,10 @@ public class MainActivity extends Activity {
     /** 桌面长按 jumpTo，点 ⓘ。 */
     private LinearLayout homeMini() {
         LinearLayout mini = miniScreen();
+        TextView pathLabel = text(t("✎ 修改设置", "✎ Change settings"), 11,
+                Color.WHITE, true);
+        pathLabel.setGravity(Gravity.CENTER);
+        mini.addView(pathLabel, matchWrap(0));
         LinearLayout popup = new LinearLayout(this);
         popup.setOrientation(LinearLayout.HORIZONTAL);
         popup.setGravity(Gravity.CENTER);
@@ -936,17 +928,32 @@ public class MainActivity extends Activity {
         info.setGravity(Gravity.CENTER);
         GradientDrawable infoBg = circleDrawable(Color.TRANSPARENT, Color.WHITE);
         info.setBackground(infoBg);
-        FrameLayout infoFrame = withTapDot(info);
-        infoFrame.getChildAt(0).setLayoutParams(
-                new FrameLayout.LayoutParams(dp(24), dp(24)));
-        popup.addView(infoFrame);
+        LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(dp(24), dp(24));
+        info.setLayoutParams(infoLp);
+        popup.addView(info);
         TextView remove = text("−", 13, Color.WHITE, true);
         remove.setGravity(Gravity.CENTER);
         remove.setBackground(circleDrawable(Color.TRANSPARENT, Color.WHITE));
         LinearLayout.LayoutParams removeLp = new LinearLayout.LayoutParams(dp(24), dp(24));
         removeLp.leftMargin = dp(14);
         popup.addView(remove, removeLp);
-        mini.addView(popup, matchWrap(0));
+        mini.addView(popup, matchWrap(8));
+
+        LinearLayout settingsRow = new LinearLayout(this);
+        settingsRow.setOrientation(LinearLayout.HORIZONTAL);
+        settingsRow.setGravity(Gravity.CENTER_VERTICAL);
+        settingsRow.setPadding(dp(8), dp(7), dp(8), dp(7));
+        settingsRow.setBackground(rounded(c("#2B2B2B"), 0, 12));
+        settingsRow.setClipChildren(false);
+        settingsRow.setClipToPadding(false);
+        TextView gear = text("⚙", 12, Color.WHITE, true);
+        gear.setGravity(Gravity.CENTER);
+        gear.setBackground(circleDrawable(c("#2563EB"), 0));
+        settingsRow.addView(gear, new LinearLayout.LayoutParams(dp(22), dp(22)));
+        settingsRow.addView(text(t("设置", "Settings"), 12, Color.WHITE, true),
+                wrapWrap(7));
+        FrameLayout settingsFrame = withTapDot(settingsRow);
+        mini.addView(settingsFrame, matchWrap(0));
 
         View spacer = new View(this);
         mini.addView(spacer, new LinearLayout.LayoutParams(1, 0, 1f));
@@ -978,7 +985,7 @@ public class MainActivity extends Activity {
         LinearLayout names = new LinearLayout(this);
         names.setOrientation(LinearLayout.VERTICAL);
         names.addView(text("jumpTo", 10.5f, Color.WHITE, true));
-        names.addView(text("Version: 1.9", 7.5f, c("#A3A3A3"), false));
+        names.addView(text("Version: 1.10", 7.5f, c("#A3A3A3"), false));
         head.addView(names, wrapWrap(6));
         mini.addView(head);
 
@@ -1031,7 +1038,12 @@ public class MainActivity extends Activity {
     /** 弹窗选 Clear cache（不要选 Clear all data）。 */
     private LinearLayout clearPopupMini() {
         LinearLayout mini = miniScreen();
-        mini.setGravity(Gravity.CENTER);
+        TextView pathLabel = text(t("↺ 重置 · 清缓存", "↺ Reset the app"), 11,
+                Color.WHITE, true);
+        pathLabel.setGravity(Gravity.CENTER);
+        mini.addView(pathLabel, matchWrap(0));
+        View topSpacer = new View(this);
+        mini.addView(topSpacer, new LinearLayout.LayoutParams(1, 0, 1f));
         LinearLayout popup = new LinearLayout(this);
         popup.setOrientation(LinearLayout.VERTICAL);
         popup.setPadding(dp(8), dp(10), dp(8), dp(10));
@@ -1055,6 +1067,8 @@ public class MainActivity extends Activity {
         clearAll.setBackground(rounded(c("#333333"), 0, 9));
         popup.addView(clearAll, matchWrap(6));
         mini.addView(popup, matchWrap(0));
+        View bottomSpacer = new View(this);
+        mini.addView(bottomSpacer, new LinearLayout.LayoutParams(1, 0, 1f));
         return mini;
     }
 
@@ -1128,20 +1142,10 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams flowLp = matchWrap(64);
         center.addView(flow, flowLp);
 
-        final TextView countdown = text("", 56, fg, true);
+        final TextView countdown = text("", 15, sub, false);
         countdown.setGravity(Gravity.CENTER);
         center.addView(countdown, matchWrap(40));
 
-        // 进度条
-        final FrameLayout track = new FrameLayout(this);
-        track.setBackground(rounded(night ? c("#333333") : c("#E2E8F0"), 0, 999));
-        final View fill = new View(this);
-        fill.setBackground(rounded(c("#F59E0B"), 0, 999));
-        track.addView(fill, new FrameLayout.LayoutParams(0, dp(7)));
-        LinearLayout.LayoutParams trackLp = new LinearLayout.LayoutParams(dp(240), dp(7));
-        trackLp.topMargin = dp(18);
-        trackLp.gravity = Gravity.CENTER_HORIZONTAL;
-        center.addView(track, trackLp);
 
         root.addView(center, matchWrap(0));
 
@@ -1150,15 +1154,14 @@ public class MainActivity extends Activity {
 
         // 大取消按钮
         TextView cancel = new TextView(this);
-        String cancelText = "✕\n" + t("取消", "Cancel")
-                + (zh ? "  Cancel" : "  取消");
+        String cancelText = "✕\n" + t("取消", "Cancel");
         SpannableString cancelSpan = new SpannableString(cancelText);
-        cancelSpan.setSpan(new AbsoluteSizeSpan(dp(30)), 0, 1,
+        cancelSpan.setSpan(new AbsoluteSizeSpan(dp(44)), 0, 1,
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         cancelSpan.setSpan(new StyleSpan(Typeface.BOLD), 0, cancelText.length(),
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         cancel.setText(cancelSpan);
-        cancel.setTextSize(24);
+        cancel.setTextSize(34);
         cancel.setTextColor(Color.WHITE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setLineSpacing(0, 1.15f);
@@ -1171,7 +1174,7 @@ public class MainActivity extends Activity {
             }
         });
         LinearLayout.LayoutParams cancelLp = matchWrap(0);
-        cancelLp.height = dp(112);
+        cancelLp.height = dp(150);
         root.addView(cancel, cancelLp);
 
         setContentView(root);
@@ -1187,19 +1190,21 @@ public class MainActivity extends Activity {
                     fireDelayJump();
                     return;
                 }
-                countdown.setText(formatSeconds(remainMs / 1000f) + "s");
-                int trackWidth = track.getWidth();
-                if (trackWidth > 0) {
-                    FrameLayout.LayoutParams fillLp =
-                            (FrameLayout.LayoutParams) fill.getLayoutParams();
-                    fillLp.width = (int) (trackWidth
-                            * (1f - (float) remainMs / (float) totalMs));
-                    fill.setLayoutParams(fillLp);
+                if (seconds >= 1f) {
+                    long remainSec = (remainMs + 999) / 1000;
+                    countdown.setText(zh ? remainSec + " 秒后跳转"
+                            : "Jumping in " + remainSec + "s");
                 }
-                handler.postDelayed(this, 16);
+                handler.postDelayed(this, 200);
             }
         };
-        countdown.setText(formatSeconds(seconds) + "s");
+        if (seconds >= 1f) {
+            long firstSec = (long) Math.ceil(seconds);
+            countdown.setText(zh ? firstSec + " 秒后跳转"
+                    : "Jumping in " + firstSec + "s");
+        } else {
+            countdown.setVisibility(View.GONE);
+        }
         handler.post(delayTick);
     }
 

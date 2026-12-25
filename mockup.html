@@ -168,16 +168,15 @@
   .cancel-flow .icon.gray { background:#e2e8f0; }
   .cancel-flow .icon svg { width:48px; height:48px; }
   .cancel-flow .jump-arrow { font-size:40px; color:#f59e0b; font-weight:800; letter-spacing:-4px; }
-  .countdown { margin-top:64px; font-size:96px; font-weight:800; color:#111827; letter-spacing:-1px; }
-  .countdown small { font-size:44px; color:#94a3b8; font-weight:700; }
+  .countdown { margin-top:56px; font-size:30px; font-weight:600; color:#94a3b8; }
   .progress { margin-top:26px; width:400px; height:14px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
   .progress i { display:block; height:100%; width:72%; border-radius:999px; background:#f59e0b; }
-  .big-cancel { margin-top:auto; margin-bottom:36px; width:100%; height:190px;
+  .big-cancel { margin-top:auto; margin-bottom:36px; width:100%; height:230px;
     border-radius:36px; background:#dc2626; color:#fff; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:6px;
     box-shadow:0 22px 44px rgba(220,38,38,.35); }
-  .big-cancel .x { font-size:76px; font-weight:800; line-height:1; }
-  .big-cancel .t { font-size:44px; font-weight:800; }
+  .big-cancel .x { font-size:100px; font-weight:800; line-height:1; }
+  .big-cancel .t { font-size:68px; font-weight:800; }
   .big-cancel .t small { font-size:26px; font-weight:600; opacity:.85; margin-left:10px; }
 
   /* 桌面长按图例 */
@@ -236,6 +235,22 @@
   .phone.dark .big-cancel { background:#c5221f; box-shadow:none; }
   .phone.dark .cancel-flow .icon.gray { background:#333; }
   .phone.dark .cancel-flow .icon.gray svg { fill:#c4c7c5; }
+
+  .home-settings { margin-top:10px; background:#2b2b2b; border-radius:16px;
+    display:flex; align-items:center; gap:10px; padding:10px 12px; position:relative; }
+  .home-settings .gear { flex:none; width:30px; height:30px; border-radius:50%;
+    background:#2563eb; color:#fff; font-size:19px; display:flex;
+    align-items:center; justify-content:center; }
+  .home-settings b { color:#fff; font-size:16px; }
+  .home-settings .tapdot { top:-9px; right:-7px; width:22px; height:22px; }
+
+  .or-badge { flex:none; width:46px; height:46px; border-radius:50%;
+    background:#dc2626; color:#fff; font-size:19px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(220,38,38,.35); z-index:2; }
+  .path-label { color:#fff; font-size:16px; font-weight:800; text-align:center;
+    margin:0 0 10px; position:relative; z-index:2; }
+  .diagram.auth .dialog { margin-top:12px; }
   .footer { display:none; margin-top:auto; text-align:center; font-size:21px; color:#94a3b8; }
 </style>
 </head>
@@ -260,20 +275,13 @@
           </div>
         </div>
         <p class="subtitle"><b>设置跳转目标</b>，保存后点图标直接跳转。</p>
-        <div class="input">粘贴链接 / 内链，或填应用包名<span class="cursor">|</span><br>例：taobao://…　https://…<br>例：com.tencent.mm</div>
+        <div class="input">粘贴链接 / 内链，或填应用包名<span class="cursor">|</span><br>例：https://maps.app.goo.gl/…<br>例：waze://?navigate=yes</div>
         <div class="row"><div class="btn2">选择应用</div><div class="btn2">测试跳转</div></div>
         <div class="primary">保存并启用 ↗</div>
         <div class="delay"><div class="clock"></div><div class="dlabel">延时跳转<span>默认关闭</span></div><div class="toggle"></div><div class="secs">0.05<small>s ✎</small></div></div>
 
         <div class="diagram auth">
           <h3><span class="badge">1</span>授权跳转</h3>
-          <div class="flow">
-            <div class="app"><div class="icon blue">↗</div><label>jumpTo</label></div>
-            <div class="jump-arrow">──➜</div>
-            <div class="app"><div class="icon gray">
-              <svg viewBox="0 0 24 24" fill="#64748b"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
-            </div><label>目标应用</label></div>
-          </div>
           <div class="dialog">
             <p>允许 jumpTo 打开目标应用？</p>
             <div class="btns">
@@ -285,31 +293,17 @@
         </div>
 
         <div class="diagram reset">
-          <h3><span class="badge">2</span>清理缓存重设</h3>
+          <h3><span class="badge">2</span>修改设置 或 重置</h3>
           <div class="screens">
-            <div class="mini home">
-              <div class="home-popup"><div class="hp pick">i<span class="tapdot"></span></div><div class="hp">−</div></div>
+            <div class="mini home"><div class="path-label">✎ 修改设置</div>
+              <div class="home-popup"><div class="hp">i</div><div class="hp">−</div></div>
+              <div class="home-settings"><span class="gear">⚙</span><b>Settings / 设置</b><span class="tapdot"></span></div>
               <div class="home-icons">
                 <div class="happ"><div class="hicon blue">↗</div><label>jumpTo</label></div>
               </div>
             </div>
-            <div class="sarrow">›</div>
-            <div class="mini">
-              <div class="apphead"><span class="micon blue">↗</span>
-                <div><b>jumpTo</b><span>Version: 1.2</span></div></div>
-              <div class="mcard">
-                <div class="mrow">存储<span class="val">76 KB ›</span></div>
-                <div class="mrow">电量<span class="val">0.0% ›</span></div>
-              </div>
-              <div class="pillbar">
-                <div class="pitem"><i>✕</i></div>
-                <div class="pitem"><svg viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="2" stroke-linecap="round"><path d="M4 6.5h16M9.5 6.5v-2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6 6.5l1 12.5A1.5 1.5 0 0 0 8.5 20.4h7A1.5 1.5 0 0 0 17 19l1-12.5"/></svg></div>
-                <div class="pitem pick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M16.5 4.5l3 3L11 16H6.5L4 13.5z"/><path d="M4 20h16"/></svg>清除数据<span class="tapdot"></span></div>
-                
-              </div>
-            </div>
-            <div class="sarrow">›</div>
-            <div class="mini">
+            <div class="or-badge">或</div>
+            <div class="mini"><div class="path-label">↺ 重置 · 清缓存</div>
               <div class="dim"></div>
               <div class="popup">
                 <h4>清除数据</h4>
@@ -338,20 +332,13 @@
           </div>
         </div>
         <p class="subtitle"><b>设置跳转目标</b>，保存后点图标直接跳转。</p>
-        <div class="input">粘贴链接 / 内链，或填应用包名<span class="cursor">|</span><br>例：taobao://…　https://…<br>例：com.tencent.mm</div>
+        <div class="input">粘贴链接 / 内链，或填应用包名<span class="cursor">|</span><br>例：https://maps.app.goo.gl/…<br>例：waze://?navigate=yes</div>
         <div class="row"><div class="btn2">选择应用</div><div class="btn2">测试跳转</div></div>
         <div class="primary">保存并启用 ↗</div>
         <div class="delay"><div class="clock"></div><div class="dlabel">延时跳转<span>默认关闭</span></div><div class="toggle"></div><div class="secs">0.05<small>s ✎</small></div></div>
 
         <div class="diagram auth">
           <h3><span class="badge">1</span>授权跳转</h3>
-          <div class="flow">
-            <div class="app"><div class="icon blue">↗</div><label>jumpTo</label></div>
-            <div class="jump-arrow">──➜</div>
-            <div class="app"><div class="icon gray">
-              <svg viewBox="0 0 24 24" fill="#64748b"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
-            </div><label>目标应用</label></div>
-          </div>
           <div class="dialog">
             <p>允许 jumpTo 打开目标应用？</p>
             <div class="btns">
@@ -363,31 +350,17 @@
         </div>
 
         <div class="diagram reset">
-          <h3><span class="badge">2</span>清理缓存重设</h3>
+          <h3><span class="badge">2</span>修改设置 或 重置</h3>
           <div class="screens">
-            <div class="mini home">
-              <div class="home-popup"><div class="hp pick">i<span class="tapdot"></span></div><div class="hp">−</div></div>
+            <div class="mini home"><div class="path-label">✎ 修改设置</div>
+              <div class="home-popup"><div class="hp">i</div><div class="hp">−</div></div>
+              <div class="home-settings"><span class="gear">⚙</span><b>Settings / 设置</b><span class="tapdot"></span></div>
               <div class="home-icons">
                 <div class="happ"><div class="hicon blue">↗</div><label>jumpTo</label></div>
               </div>
             </div>
-            <div class="sarrow">›</div>
-            <div class="mini">
-              <div class="apphead"><span class="micon blue">↗</span>
-                <div><b>jumpTo</b><span>Version: 1.2</span></div></div>
-              <div class="mcard">
-                <div class="mrow">存储<span class="val">76 KB ›</span></div>
-                <div class="mrow">电量<span class="val">0.0% ›</span></div>
-              </div>
-              <div class="pillbar">
-                <div class="pitem"><i>✕</i></div>
-                <div class="pitem"><svg viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="2" stroke-linecap="round"><path d="M4 6.5h16M9.5 6.5v-2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6 6.5l1 12.5A1.5 1.5 0 0 0 8.5 20.4h7A1.5 1.5 0 0 0 17 19l1-12.5"/></svg></div>
-                <div class="pitem pick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M16.5 4.5l3 3L11 16H6.5L4 13.5z"/><path d="M4 20h16"/></svg>清除数据<span class="tapdot"></span></div>
-                
-              </div>
-            </div>
-            <div class="sarrow">›</div>
-            <div class="mini">
+            <div class="or-badge">或</div>
+            <div class="mini"><div class="path-label">↺ 重置 · 清缓存</div>
               <div class="dim"></div>
               <div class="popup">
                 <h4>清除数据</h4>
@@ -415,57 +388,36 @@
             </svg>中文
           </div>
         </div>
-        <p class="subtitle"><b>Set a target.</b> Tap the icon to jump.</p>
-        <div class="input">Paste a link, deep link or package<span class="cursor">|</span><br>e.g. taobao://…　https://…<br>e.g. com.tencent.mm</div>
-        <div class="row"><div class="btn2">Pick app</div><div class="btn2">Test jump</div></div>
+        <p class="subtitle"><b>Pick a destination.</b> Tap the icon, go straight there.</p>
+        <div class="input">Paste a link, deep link or package name<span class="cursor">|</span><br>e.g. https://maps.app.goo.gl/…<br>e.g. waze://?navigate=yes</div>
+        <div class="row"><div class="btn2">Choose app</div><div class="btn2">Test it</div></div>
         <div class="primary">Save &amp; enable ↗</div>
-        <div class="delay"><div class="clock"></div><div class="dlabel">Delay<span>Off by default</span></div><div class="toggle"></div><div class="secs">0.05<small>s ✎</small></div></div>
+        <div class="delay"><div class="clock"></div><div class="dlabel">Jump delay<span>Off by default</span></div><div class="toggle"></div><div class="secs">0.05<small>s ✎</small></div></div>
 
         <div class="diagram auth">
-          <h3><span class="badge">1</span>Allow the jump</h3>
-          <div class="flow">
-            <div class="app"><div class="icon blue">↗</div><label>jumpTo</label></div>
-            <div class="jump-arrow">──➜</div>
-            <div class="app"><div class="icon gray">
-              <svg viewBox="0 0 24 24" fill="#64748b"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
-            </div><label>Target app</label></div>
-          </div>
+          <h3><span class="badge">1</span>First-time permission</h3>
           <div class="dialog">
-            <p>Allow jumpTo to open it?</p>
+            <p>Open with jumpTo?</p>
             <div class="btns">
               <div class="dbtn">Deny</div>
-              <div class="dbtn">Once</div>
+              <div class="dbtn">Just once</div>
               <div class="dbtn always">✓ Always allow</div>
             </div>
           </div>
         </div>
 
         <div class="diagram reset">
-          <h3><span class="badge">2</span>Clear cache to reset</h3>
+          <h3><span class="badge">2</span>Change settings or start over</h3>
           <div class="screens">
-            <div class="mini home">
-              <div class="home-popup"><div class="hp pick">i<span class="tapdot"></span></div><div class="hp">−</div></div>
+            <div class="mini home"><div class="path-label">✎ Change settings</div>
+              <div class="home-popup"><div class="hp">i</div><div class="hp">−</div></div>
+              <div class="home-settings"><span class="gear">⚙</span><b>Settings</b><span class="tapdot"></span></div>
               <div class="home-icons">
                 <div class="happ"><div class="hicon blue">↗</div><label>jumpTo</label></div>
               </div>
             </div>
-            <div class="sarrow">›</div>
-            <div class="mini">
-              <div class="apphead"><span class="micon blue">↗</span>
-                <div><b>jumpTo</b><span>Version: 1.2</span></div></div>
-              <div class="mcard">
-                <div class="mrow">Storage<span class="val">76 KB ›</span></div>
-                <div class="mrow">Power<span class="val">0.0% ›</span></div>
-              </div>
-              <div class="pillbar">
-                <div class="pitem"><i>✕</i></div>
-                <div class="pitem"><svg viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="2" stroke-linecap="round"><path d="M4 6.5h16M9.5 6.5v-2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6 6.5l1 12.5A1.5 1.5 0 0 0 8.5 20.4h7A1.5 1.5 0 0 0 17 19l1-12.5"/></svg></div>
-                <div class="pitem pick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M16.5 4.5l3 3L11 16H6.5L4 13.5z"/><path d="M4 20h16"/></svg>Clear data<span class="tapdot"></span></div>
-                
-              </div>
-            </div>
-            <div class="sarrow">›</div>
-            <div class="mini">
+            <div class="or-badge">OR</div>
+            <div class="mini"><div class="path-label">↺ Reset the app</div>
               <div class="dim"></div>
               <div class="popup">
                 <h4>Clear data</h4>
@@ -501,13 +453,41 @@
               <svg viewBox="0 0 24 24" fill="#64748b"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
             </div>
           </div>
-          <div class="countdown">0.05<small>s</small></div>
-          <div class="progress"><i></i></div>
+          <div class="countdown">3 秒后跳转</div>
           <div class="big-cancel"><div class="x">✕</div>
-            <div class="t">取消<small>Cancel</small></div></div>
+            <div class="t">取消</div></div>
         </div>
       </div>
-      <p class="caption">延时开启后 → <span>大取消按钮</span></p>
+      <p class="caption">延时 &gt;1 秒小字倒计时 · &lt;1 秒不显示 → <span>大取消按钮</span></p>
+    </div>
+
+    <!-- English delay page -->
+    <div class="wrap">
+      <div class="phone dark">
+        <div class="notch"></div>
+        <div class="status"><div>9:41</div><div class="icons">▂▄▆ ▰</div></div>
+        <div class="header">
+          <div class="brand"><div class="logo">↗</div><h2>jumpTo</h2></div>
+          <div class="lang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>
+            </svg>中文
+          </div>
+        </div>
+        <div class="cancel-wrap">
+          <div class="cancel-flow">
+            <div class="icon blue">↗</div>
+            <div class="jump-arrow">──➜</div>
+            <div class="icon gray">
+              <svg viewBox="0 0 24 24" fill="#64748b"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
+            </div>
+          </div>
+          <div class="countdown">Jumping in 3s</div>
+          <div class="big-cancel"><div class="x">✕</div>
+            <div class="t">Cancel</div></div>
+        </div>
+      </div>
+      <p class="caption">English UI → <span>English only</span></p>
     </div>
   </div>
 </body>
