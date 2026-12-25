@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box;
+      font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+  body { width:1960px; height:1580px; background:#eef2f7;
+    display:flex; flex-direction:column; align-items:center; padding-top:52px; }
+  h1 { font-size:52px; color:#111827; }
+  .sub { margin-top:14px; font-size:27px; color:#64748b; }
+  .phones { margin-top:36px; display:flex; gap:44px; }
+  .wrap { display:flex; flex-direction:column; align-items:center; }
+  .phone { width:600px; height:1280px; background:#fff; border-radius:56px;
+    border:10px solid #111827; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; padding:26px 38px 30px; }
+  .phone.dark { background:#131314; border-color:#000; }
+  .notch { position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    width:150px; height:30px; background:#111827; border-radius:999px; }
+  .dark .notch { background:#000; }
+  .status { display:flex; justify-content:space-between; font-size:22px;
+    font-weight:600; color:#111827; }
+  .dark .status { color:#e3e3e3; }
+  .status .icons { color:#64748b; letter-spacing:2px; }
+  .header { margin-top:28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:16px; }
+  .logo { width:64px; height:64px; border-radius:18px; background:#2563eb; color:#fff;
+    font-size:38px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .brand h2 { font-size:44px; color:#111827; }
+  .dark .brand h2 { color:#e3e3e3; }
+  .lang { display:flex; align-items:center; gap:8px; border:2px solid #e2e8f0;
+    border-radius:999px; padding:10px 18px; font-size:23px; font-weight:700; color:#1e40af; }
+  .dark .lang { background:#1e1f20; border-color:#444746; color:#a8c7fa; }
+  .lang svg { width:26px; height:26px; }
+  .subtitle { margin-top:22px; font-size:25px; color:#475569; }
+  .subtitle b { color:#111827; }
+  .input { margin-top:16px; height:132px; border:3px solid #2563eb; border-radius:20px;
+    padding:20px 22px; font-size:24px; line-height:1.5; color:#94a3b8; }
+  .row { margin-top:16px; display:flex; gap:16px; }
+  .btn2 { flex:1; height:62px; border:2px solid #e2e8f0; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:25px; font-weight:700; color:#111827; }
+  .primary { margin-top:12px; height:74px; border-radius:18px; background:#2563eb;
+    color:#fff; font-size:28px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    box-shadow:0 14px 28px rgba(37,99,235,.28); }
+  .delay { margin-top:12px; display:flex; align-items:center; gap:14px;
+    border:2px solid #e2e8f0; background:#f8fafc; border-radius:20px; padding:11px 18px; }
+  .delay .clock { flex:none; width:40px; height:40px; border-radius:50%;
+    border:4px solid #94a3b8; position:relative; }
+  .delay .clock::before { content:""; position:absolute; left:50%; top:6px;
+    width:4px; height:12px; background:#94a3b8; border-radius:2px; transform:translateX(-50%); }
+  .delay .clock::after { content:""; position:absolute; left:50%; top:50%;
+    width:11px; height:4px; background:#94a3b8; border-radius:2px; }
+  .delay .dlabel { font-size:25px; font-weight:700; color:#111827; }
+  .delay .dlabel span { display:block; font-size:19px; font-weight:500; color:#94a3b8; margin-top:2px; }
+  .toggle { margin-left:auto; flex:none; width:76px; height:44px; border-radius:999px;
+    background:#cbd5e1; position:relative; }
+  .toggle::after { content:""; position:absolute; left:5px; top:5px; width:34px; height:34px;
+    border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .secs { flex:none; display:flex; align-items:baseline; gap:5px; background:#fff;
+    border:2px solid #e2e8f0; border-radius:14px; padding:9px 14px;
+    font-size:26px; font-weight:800; color:#94a3b8; }
+  .secs small { font-size:19px; font-weight:600; }
+  .ghost-card { margin-top:14px; border:2px solid #fde68a; background:#fffbeb;
+    border-radius:24px; padding:18px 22px; font-size:23px; font-weight:700; color:#92400e;
+    display:flex; align-items:center; gap:12px; }
+  .ghost-card .badge { flex:none; width:34px; height:34px; border-radius:50%;
+    background:#f59e0b; color:#fff; font-size:20px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; }
+  .ghost-card2 { margin-top:12px; border:2px solid #e2e8f0; background:#f8fafc;
+    border-radius:24px; padding:18px 22px; font-size:23px; font-weight:700; color:#111827;
+    display:flex; align-items:center; gap:12px; }
+  .ghost-card2 .badge { flex:none; width:34px; height:34px; border-radius:50%;
+    background:#dc2626; color:#fff; font-size:20px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; }
+
+  .diagram-fill { margin-top:12px; display:flex; gap:12px; }
+  .diagram-fill .mini { flex:1; height:230px; background:#0a0a0a; border-radius:22px;
+    border:3px solid #262626; position:relative; display:flex;
+    flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    color:#e5e5e5; font-size:20px; font-weight:700; text-align:center; padding:12px; }
+  .diagram-fill .mini .dot { position:absolute; top:12px; right:12px; width:24px; height:24px;
+    border-radius:50%; background:rgba(254,240,138,.85); border:3px solid #fde047; }
+  .diagram-fill .mini .ic { width:56px; height:56px; border-radius:16px; background:#2563eb;
+    color:#fff; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .diagram-fill .mini .ic.dark { background:#262626; border:3px solid #e5e5e5; border-radius:50%;
+    width:52px; height:52px; font-size:26px; }
+  .diagram-fill .mini .opt { background:#2563eb; color:#fff; border-radius:12px;
+    padding:10px 14px; font-size:19px; }
+  /* 广告位 */
+  .ad { position:relative; border-radius:18px; overflow:hidden; flex:none;
+    background:linear-gradient(100deg,#0ea5e9,#6366f1); color:#fff;
+    display:flex; align-items:center; gap:16px; padding:16px 20px; }
+  .ad .adtag { position:absolute; top:8px; left:10px; font-size:15px; font-weight:700;
+    background:rgba(0,0,0,.35); border-radius:6px; padding:2px 8px; }
+  .ad .adicon { flex:none; width:64px; height:64px; border-radius:16px;
+    background:rgba(255,255,255,.25); display:flex; align-items:center;
+    justify-content:center; font-size:34px; font-weight:800; margin-top:8px; }
+  .ad .adtext { margin-top:8px; }
+  .ad .adtext b { font-size:25px; display:block; }
+  .ad .adtext span { font-size:19px; opacity:.85; }
+  .ad .adcta { margin-left:auto; margin-top:8px; flex:none; background:#fff; color:#4f46e5;
+    font-size:21px; font-weight:800; border-radius:999px; padding:10px 20px; }
+  .ad-slot-note { margin-top:10px; text-align:center; font-size:19px; color:#94a3b8; }
+  .setup-ad { margin-top:auto; }
+  .pro-strip { margin-top:14px; display:flex; align-items:center; gap:12px;
+    font-size:22px; color:#475569; }
+  .pro-strip .crown { flex:none; width:40px; height:40px; border-radius:12px;
+    background:#fef3c7; color:#d97706; font-size:24px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; }
+  .pro-strip b { color:#111827; }
+  .pro-strip .go { margin-left:auto; color:#2563eb; font-weight:800; }
+  /* 延时页 */
+  .delay-ad { margin-top:26px; }
+  .cancel-wrap { flex:1; display:flex; flex-direction:column; align-items:center; }
+  .cancel-flow { margin-top:56px; display:flex; align-items:center; gap:20px; }
+  .cancel-flow .icon { width:84px; height:84px; border-radius:24px; display:flex;
+    align-items:center; justify-content:center; font-size:48px; font-weight:800; }
+  .cancel-flow .icon.blue { background:#2563eb; color:#fff; }
+  .cancel-flow .icon.gray { background:#333; }
+  .cancel-flow .icon svg { width:48px; height:48px; fill:#c4c7c5; }
+  .cancel-flow .jump-arrow { font-size:40px; color:#f59e0b; font-weight:800; letter-spacing:-4px; }
+  .countdown { margin-top:56px; font-size:96px; font-weight:800; color:#e3e3e3; }
+  .countdown small { font-size:44px; color:#9aa0a6; font-weight:700; }
+  .progress { margin-top:26px; width:400px; height:14px; border-radius:999px;
+    background:#333; overflow:hidden; }
+  .progress i { display:block; height:100%; width:72%; border-radius:999px; background:#f59e0b; }
+  .big-cancel { margin-top:auto; margin-bottom:36px; width:100%; height:190px;
+    border-radius:36px; background:#c5221f; color:#fff; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:6px; }
+  .big-cancel .x { font-size:76px; font-weight:800; line-height:1; }
+  .big-cancel .t { font-size:44px; font-weight:800; }
+  .big-cancel .t small { font-size:26px; font-weight:600; opacity:.85; margin-left:10px; }
+  /* Pro 页 */
+  .pro-hero { margin-top:40px; text-align:center; }
+  .pro-hero .crown-big { width:110px; height:110px; margin:0 auto; border-radius:32px;
+    background:#fef3c7; color:#d97706; font-size:64px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; }
+  .pro-hero h3 { margin-top:26px; font-size:46px; color:#111827; }
+  .pro-hero p { margin-top:10px; font-size:24px; color:#64748b; }
+  .price { margin-top:30px; text-align:center; font-size:64px; font-weight:800; color:#111827; }
+  .price small { font-size:24px; color:#94a3b8; font-weight:600; }
+  .feats { margin-top:36px; display:flex; flex-direction:column; gap:8px; }
+  .feat { display:flex; align-items:center; gap:16px; padding:17px 20px;
+    border:2px solid #e2e8f0; border-radius:18px; font-size:26px; font-weight:600; color:#111827; }
+  .feat .check { margin-left:0; flex:none; width:38px; height:38px; border-radius:50%;
+    background:#dcfce7; color:#16a34a; font-size:22px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; }
+  .feat span { margin-left:auto; font-size:20px; color:#94a3b8; font-weight:500; }
+  .pro-btn { margin-top:34px; height:86px; border-radius:20px; background:#2563eb;
+    color:#fff; font-size:30px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 16px 32px rgba(37,99,235,.3); }
+  .reward-btn { margin-top:16px; height:76px; border-radius:20px;
+    border:2px solid #e2e8f0; color:#111827; font-size:26px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:12px; }
+  .reward-btn .play { width:38px; height:38px; border-radius:50%; background:#fee2e2;
+    color:#dc2626; font-size:19px; display:flex; align-items:center; justify-content:center; }
+  .caption { margin-top:26px; font-size:27px; font-weight:700; color:#334155; }
+  .caption span { color:#2563eb; }
+</style>
+</head>
+<body>
+  <h1>jumpTo 广告位方案</h1>
+  <p class="sub">免费即时跳 · 广告不挡路 · Pro 一次买断</p>
+  <div class="phones">
+
+    <!-- 设置页底部横幅 -->
+    <div class="wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><div>9:41</div><div class="icons">▂▄▆ ▰</div></div>
+        <div class="header">
+          <div class="brand"><div class="logo">↗</div><h2>jumpTo</h2></div>
+          <div class="lang">EN</div>
+        </div>
+        <p class="subtitle"><b>设置跳转目标</b>，保存后点图标直接跳转。</p>
+        <div class="input">粘贴链接 / 内链，或填应用包名|<br>例：taobao://…&nbsp;&nbsp;https://…<br>例：com.tencent.mm</div>
+        <div class="row"><div class="btn2">选择应用</div><div class="btn2">测试跳转</div></div>
+        <div class="primary">保存并启用 ↗</div>
+        <div class="delay"><div class="clock"></div>
+          <div class="dlabel">延时跳转<span>默认关闭</span></div>
+          <div class="toggle"></div><div class="secs">0.05<small>s ✎</small></div></div>
+        <div class="ghost-card"><span class="badge">1</span>授权跳转 · 一直允许</div>
+        <div class="ghost-card2"><span class="badge">2</span>清理缓存重设</div>
+        <div class="diagram-fill">
+          <div class="mini"><span class="dot"></span><div class="ic dark">i</div><div class="ic">↗</div>jumpTo</div>
+          <div class="mini"><span class="dot"></span><div class="ic">↗</div>Clear data</div>
+          <div class="mini"><span class="dot"></span><div class="opt">✓ Clear cache</div></div>
+        </div>
+        <div class="setup-ad">
+          <div class="ad">
+            <span class="adtag">Ad · 广告</span>
+            <div class="adicon">A</div>
+            <div class="adtext"><b>示例广告</b><span>横幅 320×50</span></div>
+            <div class="adcta">了解更多</div>
+          </div>
+          <div class="pro-strip"><span class="crown">♛</span>
+            <div><b>jumpTo Pro</b> · 去广告</div><div class="go">升级 ›</div></div>
+        </div>
+      </div>
+      <p class="caption">设置页 → <span>底部横幅</span></p>
+    </div>
+
+    <!-- 延时页顶部横幅 -->
+    <div class="wrap">
+      <div class="phone dark">
+        <div class="notch"></div>
+        <div class="status"><div>9:41</div><div class="icons">▂▄▆ ▰</div></div>
+        <div class="header">
+          <div class="brand"><div class="logo">↗</div><h2>jumpTo</h2></div>
+          <div class="lang">EN</div>
+        </div>
+        <div class="ad delay-ad">
+          <span class="adtag">Ad · 广告</span>
+          <div class="adicon">A</div>
+          <div class="adtext"><b>示例广告</b><span>横幅 320×50</span></div>
+          <div class="adcta">了解更多</div>
+        </div>
+        <div class="cancel-wrap">
+          <div class="cancel-flow">
+            <div class="icon blue">↗</div>
+            <div class="jump-arrow">──➜</div>
+            <div class="icon gray">
+              <svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
+            </div>
+          </div>
+          <div class="countdown">1.0<small>s</small></div>
+          <div class="progress"><i></i></div>
+          <div class="big-cancel"><div class="x">✕</div>
+            <div class="t">取消<small>Cancel</small></div></div>
+        </div>
+      </div>
+      <p class="caption">延时页 → <span>顶部横幅</span></p>
+    </div>
+
+    <!-- Pro 买断 -->
+    <div class="wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><div>9:41</div><div class="icons">▂▄▆ ▰</div></div>
+        <div class="pro-hero">
+          <div class="crown-big">♛</div>
+          <h3>jumpTo Pro</h3>
+          <p>一次买断，永久使用</p>
+        </div>
+        <div class="price">A$3.99 <small>/ 一次</small></div>
+        <div class="feats">
+          <div class="feat"><span class="check">✓</span>去除全部广告</div>
+          <div class="feat"><span class="check">✓</span>多个跳转目标<span>多图标</span></div>
+          <div class="feat"><span class="check">✓</span>自定义延时<span>0.05s 起</span></div>
+          <div class="feat"><span class="check">✓</span>自定义图标 / 名称</div>
+          <div class="feat"><span class="check">✓</span>配置备份恢复</div>
+        </div>
+        <div class="pro-btn">升级 Pro</div>
+        <div class="reward-btn"><span class="play">▶</span>看广告解锁 Pro · 7 天</div>
+      </div>
+      <p class="caption">Pro → <span>买断去广告</span></p>
+    </div>
+
+  </div>
+</body>
+</html>

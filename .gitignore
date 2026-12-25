@@ -1,0 +1,17 @@
+# 签名密钥绝不提交
+*.keystore
+*.jks
+keystore.properties
+local.properties
+
+# 构建产物
+build/
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# 系统/编辑器
+.DS_Store
+.idea/
+*.iml
