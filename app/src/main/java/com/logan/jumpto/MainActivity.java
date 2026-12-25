@@ -80,6 +80,8 @@ public class MainActivity extends Activity {
 
     private EditText input;
     private boolean delayOn = false;
+    private boolean initialDelayOn = false;
+    private String initialDelayText = null;
     private FrameLayout delayToggle;
     private View delayTrack;
     private View delayKnob;
@@ -105,6 +107,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         zh = loadLanguage();
 
+        if (isSetupIntent(getIntent())) {
+            openSetupFromShortcut();
+            return;
+        }
+
         String saved = readCacheFile(TARGET_FILE);
         if (saved != null && !saved.trim().isEmpty()) {
             String target = saved.trim();
@@ -121,6 +128,30 @@ public class MainActivity extends Activity {
         }
 
         showSetup("");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (isSetupIntent(intent)) {
+            openSetupFromShortcut();
+        }
+    }
+
+    /** 长按桌面图标弹出的「设置」快捷方式。 */
+    private boolean isSetupIntent(Intent intent) {
+        return intent != null
+                && "com.logan.jumpto.action.SETUP".equals(intent.getAction());
+    }
+
+    private void openSetupFromShortcut() {
+        String saved = readCacheFile(TARGET_FILE);
+        float[] delay = loadDelay();
+        initialDelayOn = delay[0] > 0;
+        initialDelayText = formatSeconds(delay[1]);
+        delayInput = null;
+        showSetup(saved == null ? "" : saved.trim());
     }
 
     @Override
@@ -518,9 +549,9 @@ public class MainActivity extends Activity {
         applySystemBars(bg, night);
 
         // 保留延时开关/秒数（语言切换重绘时不丢）
-        final boolean keepDelayOn = delayOn;
+        final boolean keepDelayOn = delayInput != null ? delayOn : initialDelayOn;
         final String keepDelayText = delayInput != null
-                ? delayInput.getText().toString() : null;
+                ? delayInput.getText().toString() : initialDelayText;
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -947,7 +978,7 @@ public class MainActivity extends Activity {
         LinearLayout names = new LinearLayout(this);
         names.setOrientation(LinearLayout.VERTICAL);
         names.addView(text("jumpTo", 10.5f, Color.WHITE, true));
-        names.addView(text("Version: 1.8", 7.5f, c("#A3A3A3"), false));
+        names.addView(text("Version: 1.9", 7.5f, c("#A3A3A3"), false));
         head.addView(names, wrapWrap(6));
         mini.addView(head);
 

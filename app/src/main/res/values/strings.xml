@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">jumpTo</string>
+    <string name="shortcut_setup">Settings</string>
+    <string name="shortcut_setup_long">jumpTo Settings</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="setup"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutShortLabel="@string/shortcut_setup"
+        android:shortcutLongLabel="@string/shortcut_setup_long">
+        <intent
+            android:action="com.logan.jumpto.action.SETUP"
+            android:targetPackage="com.logan.jumpto"
+            android:targetClass="com.logan.jumpto.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

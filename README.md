@@ -109,10 +109,12 @@ url:example.com                            Force link handling
 intent://…#Intent;…;end                    Android intent URI
 ```
 
-## Reset
+## Reset / change target
 
-The target lives in the app cache, so resetting is deliberately simple —
-and impossible to trigger by accident from inside the app:
+**Long-press the jumpTo icon → tap Settings** to return to the setup page
+with your current target and delay pre-filled.
+
+To reset completely, the target lives in the app cache:
 
 **Long-press the jumpTo icon → tap ⓘ → Clear data → Clear cache**
 
@@ -172,5 +174,5 @@ jumpTo 是一个把「打开应用」变成「深层链接跳转」的小工具�
 
 可选延时跳转（默认关闭，秒数可自定义，如 0.05 秒），延时页有
 大大的取消按钮。中英文和明暗模式都跟随系统。零权限、不联网、
-无广告，目标只存在本机缓存；重设只需长按图标 → ⓘ →
+无广告，目标只存在本机缓存；长按图标点「设置」可回设置页修改；完全重设只需长按图标 → ⓘ →
 Clear data → Clear cache。
